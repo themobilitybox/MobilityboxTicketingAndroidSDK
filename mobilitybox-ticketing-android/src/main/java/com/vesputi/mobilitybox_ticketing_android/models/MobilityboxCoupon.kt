@@ -179,6 +179,8 @@ class MobilityboxCoupon(
                                 failure(MobilityboxError.TARIFF_SETTINGS_NOT_VALID)
                             } else if (data.message.startsWith("Ticket cannot be activated yet")) {
                                 failure(MobilityboxError.BEFORE_EARLIEST_ACTIVATION_START_DATETIME)
+                            } else if (data.message.startsWith("Ticket cannot be activated anymore. It must be activated within 3 days of order.")) {
+                                failure(MobilityboxError.COUPON_ACTIVATION_ACTIVATABLE_UNTIL_EXPIRED)
                             } else if (data.message.startsWith("Ticket cannot be activated anymore")) {
                                 failure(MobilityboxError.COUPON_ACTIVATION_EXPIRED)
                             } else {
