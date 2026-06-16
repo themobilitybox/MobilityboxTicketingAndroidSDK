@@ -1,0 +1,55 @@
+{
+  "id": "mobilitybox-ticket-11111111-2222-3333-4444-555555555555-deutschlandticket",
+  "coupon_id": "00000000-aaaa-bbbb-cccc-000000000000",
+  "coupon_reactivation_key": "sanitized-reactivation-key",
+  "product": {
+    "id": "deutschlandticket-product",
+    "area_id": "germany",
+    "local_ticket_name": "Deutschlandticket",
+    "local_validity_description": "Gültig im gesamten Nahverkehr in Deutschland.",
+    "ticket_type": "subscription",
+    "customer_type": "adult",
+    "price_in_cents": 5800,
+    "currency": "EUR",
+    "duration_definition": "valid_for_whole_month",
+    "duration_in_minutes": null,
+    "validity_in_minutes": 44640,
+    "is_subscription": true
+  },
+  "ticket": {
+    "meta": {
+      "version": "1.0",
+      "template": "deutschlandticket",
+      "requires_engine": "barcode",
+      "available_rendering_options": ["pdf", "google_wallet"]
+    },
+    "properties": {
+      "identification_medium": {
+        "photo_id": {
+          "first_name": "Erika",
+          "last_name": "Mustermann"
+        }
+      },
+      "barcode_content": "SANITIZED-BARCODE-CONTENT"
+    }
+  },
+  "area": {
+    "id": "germany",
+    "type": "ticket_area",
+    "properties": {
+      "city_name": "Deutschland",
+      "local_zone_name": "Gesamtes Bundesgebiet",
+      "relation_number": null,
+      "price_level": null
+    },
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [[[[6.0, 47.0], [15.0, 47.0], [15.0, 55.0], [6.0, 55.0], [6.0, 47.0]]]]
+    }
+  },
+  "environment": "production",
+  "valid_from": "2026-06-01T00:00:00.000+02:00",
+  "valid_until": "2026-06-30T23:59:59.000+02:00",
+  "ticket_created_at": "2026-05-28T10:15:00.000+02:00",
+  "sold_at": "2026-05-28T10:15:00.000+02:00"
+}

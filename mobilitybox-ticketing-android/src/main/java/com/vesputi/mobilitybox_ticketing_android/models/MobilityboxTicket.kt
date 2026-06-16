@@ -28,9 +28,18 @@ class MobilityboxTicket(
     val valid_until: String,
     val ticket_created_at: String,
     val sold_at: String,
-    var createdAt: Date? = Date(),
-    var wasReactivated: Boolean? = false
+    @Transient var createdAt: Date? = Date(),
+    @Transient var wasReactivated: Boolean? = false
 ) : Parcelable {
+
+    /**
+     * Serialize this ticket to the canonical Mobilitybox ticket JSON — the same shape the
+     * Mobilitybox backend emits as `service_json`. Inverse of [fromJson].
+     *
+     * Runtime-only fields ([createdAt], [wasReactivated]) are excluded so the JSON round-trips
+     * stably (JSON -> ticket -> JSON is semantically equal).
+     */
+    fun toJson(): String = ticketGson.toJson(this)
 
     constructor(parcel: Parcel) : this(
         parcel.readString().toString(), // id
@@ -242,6 +251,16 @@ class MobilityboxTicket(
     }
 
     companion object CREATOR : Parcelable.Creator<MobilityboxTicket> {
+        // The SDK's canonical Gson configuration. This is the exact same default config the SDK
+        // uses internally when it deserializes a ticket from a backend response (see
+        // MobilityboxTicketCode), so [toJson]/[fromJson] match the backend `service_json` shape.
+        private val ticketGson: Gson = GsonBuilder().create()
+
+        /** Parse a Mobilitybox ticket from its canonical JSON (`service_json`). Inverse of [toJson]. */
+        @JvmStatic
+        fun fromJson(json: String): MobilityboxTicket =
+            ticketGson.fromJson(json, MobilityboxTicket::class.java)
+
         override fun createFromParcel(parcel: Parcel): MobilityboxTicket {
             return MobilityboxTicket(parcel)
         }
