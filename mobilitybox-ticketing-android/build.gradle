@@ -10,11 +10,11 @@ version = '9.1.0'
 
 android {
     namespace 'com.vesputi.mobilitybox_ticketing_android'
-    compileSdk 32
+    compileSdk 36
 
     defaultConfig {
         minSdk 21
-        targetSdk 32
+        targetSdk 36
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles "consumer-rules.pro"

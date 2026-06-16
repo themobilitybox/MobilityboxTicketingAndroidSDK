@@ -5,12 +5,12 @@ plugins {
 
 android {
     namespace 'com.vesputi.mobilitboxticketingandroidsdk'
-    compileSdk 32
+    compileSdk 36
 
     defaultConfig {
         applicationId "com.vesputi.mobilitboxticketingandroidsdk"
         minSdk 21
-        targetSdk 32
+        targetSdk 36
         versionCode 1
         versionName "1.0"
 
